@@ -1,0 +1,76 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Handmade Pottery Vase",
+      "price": 45.99,
+      "category": "pottery",
+      "image": "images/products/pottery-vase.jpg",
+      "description": "Beautiful hand-thrown ceramic vase with unique glaze patterns",
+      "rating": 4.8,
+      "reviews": 24,
+      "featured": true,
+      "inStock": true,
+      "materials": ["clay", "glaze"],
+      "dimensions": "8\" x 5\"",
+      "comments": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "email": "sarah@example.com",
+          "rating": 5,
+          "comment": "Absolutely beautiful! The colors are even more vibrant in person.",
+          "date": "2023-05-15"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Woven Cotton Throw Blanket",
+      "price": 68.50,
+      "category": "textiles",
+      "image": "images/products/throw-blanket.jpg",
+      "description": "Soft handwoven cotton blanket with traditional patterns",
+      "rating": 4.6,
+      "reviews": 18,
+      "featured": true,
+      "inStock": true,
+      "materials": ["organic cotton"],
+      "dimensions": "50\" x 60\"",
+      "comments": []
+    },
+     {
+      "id": 1,
+      "image": "images/.jpg",
+      "title": "Summer Collection",
+      "subtitle": "New arrivals from artisan workshops",
+      "link": "shop.html?category=new"
+    }
+  ],
+ 
+   
+  
+  "categories": [
+    {
+      "id": "pottery",
+      "name": "Pottery",
+      "description": "Handcrafted ceramic pieces"
+    },
+    {
+      "id": "textiles",
+      "name": "Textiles",
+      "description": "Woven fabrics and home decor"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "name": "Michael Brown",
+      "avatar": "images/.jpg",
+      "rating": 5,
+      "text": "The craftsmanship is exceptional. I've purchased multiple items and each one is perfect.",
+      "date": "2023-06-10"
+    }
+  ],
+  "comments": []
+}

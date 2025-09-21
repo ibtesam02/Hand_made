@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create New Account</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+    }
+    body, html {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .background {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 2s ;
+    }
+    .background.visible {
+      opacity: 1;
+    }
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .container {
+      background-color: rgba(155, 204, 212, 0.123);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      width: 95%;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 25px;
+      font-size: 30px;
+      color: #222;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #888;
+      border-radius: 10px;
+    }
+    .name-group, .cod {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cod select {
+      flex: 1;
+    }
+    .cod input {
+      flex: 2;
+    }
+    button {
+      width: 40%;
+      padding: 14px;
+      font-size: 18px;
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+    button:hover {
+      background-color: #127024;
+    }
+    .icons {
+      margin: 15px 0 25px 0;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+    }
+    .icons button {
+      background-color: white;
+      color: #444;
+      width: 180px;
+      height: 45px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 17px;
+    }
+    @media (max-width: 1024px) {
+      
+      .container {
+        padding: 25px;
+      }
+      .phone-group, .name-group {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body, html {
+        overflow: auto;
+        padding: 20px;
+        display: contents;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: none;
+      }
+      button {
+        width: 80%;
+      }
+    }
+
+    .notification {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 900px;
+      padding: 15px 20px;
+      font-size: 16px;
+      color: white;
+      text-align: center;
+      z-index: 9999;
+      display: none;
+    }
+
+    .notification.success {
+      background-color: #28a745;
+    }
+
+    .notification.error {
+      background-color: #dc3545;
+    }
+
+    .notification .close-btn {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="background" id="bg1"></div>
+  <div class="background" id="bg2"></div>
+  <div class="overlay"></div>
+
+  <div class="notification" id="notification">
+    <span id="notificationText">Message here</span>
+    <span class="close-btn" onclick="closeNotification()">×</span>
+  </div>
+
+  <div class="container">
+    <h2>Create New Account</h2>
+    <div class="name-group">
+      <input type="text" placeholder="First Name" id="firstName">
+      <input type="text" placeholder="Last Name" id="lastName">
+    </div>
+    <input type="date" id="birthDate">
+    <input type="email" placeholder="Email Address" id="email">
+    <input type="password" placeholder="Password" id="password">
+    <div class="cod">
+      <select id="countryCode">
+        <option value="+20" selected>🇪🇬 +20 Egypt</option>
+      </select>
+      <input type="tel" placeholder="Phone Number" id="phone">
+    </div>
+    <select id="country">
+      <option value="" disabled selected>Select your country</option>
+    </select>
+    <input type="text" placeholder="Full Address (Governorate - City)" id="address">
+    <p style="margin-top: 20px; font-size: 18px; color: #222;">Or sign up using</p>
+    <div class="icons">
+      <button onclick="alert('Sign in with Google account')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" width="40"> Google
+      </button>
+      <button onclick="alert('Sign in with Microsoft account')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="24"> Microsoft
+      </button>
+    </div>
+    <button onclick="submitSignup()">Sign in</button>
+  </div>
+
+  <script>
+    const backgrounds = ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg'];
+    let index = 0;
+    const bg1 = document.getElementById("bg1");
+    const bg2 = document.getElementById("bg2");
+
+    function changeBackground() {
+      const nextIndex = (index + 1) % backgrounds.length;
+      const current = document.querySelector('.background.visible');
+      const next = current === bg1 ? bg2 : bg1;
+      next.style.backgroundImage = `url('${backgrounds[nextIndex]}')`;
+      next.classList.add("visible");
+      current.classList.remove("visible");
+      index = nextIndex;
+    }
+
+    bg1.style.backgroundImage = `url('${backgrounds[index]}')`;
+    bg1.classList.add("visible");
+    setInterval(changeBackground, 3000);
+
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById("notification");
+      const text = document.getElementById("notificationText");
+      notification.className = `notification ${type}`;
+      text.textContent = message;
+      notification.style.display = 'block';
+    }
+
+    function closeNotification() {
+      document.getElementById("notification").style.display = "none";
+    }
+
+    function submitSignup() {
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const birthDate = document.getElementById("birthDate").value;
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value
+const address = document.getElementById("address").value.trim();
+
+      if (!firstName || !lastName || !birthDate || !email || !password || !phone || !address) {
+        showNotification("Please make sure to fill in all the required registration fields.", "error");
+        return;
+      }
+
+      showNotification("Logged in successfully!", "success");
+    }
+
+    const countryCodeSelect = document.getElementById("countryCode");
+    const countrySelect = document.getElementById('country');
+
+    fetch("https://restcountries.com/v3.1/all?fields=idd,name,flags")
+      .then(res => res.json())
+      .then(countries => {
+        countries
+          .filter(c => c.idd?.root && c.idd?.suffixes)
+          .sort((a, b) => a.name.common.localeCompare(b.name.common))
+          .forEach(country => {
+            const code = country.idd.root + country.idd.suffixes[0];
+            const option = document.createElement("option");
+            option.value = code;
+            option.textContent = `${country.flag || ''} ${code} ${country.name.common}`;
+            if (code === "+20") option.selected = true;
+            countryCodeSelect.appendChild(option);
+          });
+      });
+
+    fetch("https://restcountries.com/v3.1/all?fields=name")
+      .then(response => response.json())
+      .then(data => {
+        const sorted = data.sort((a, b) => a.name.common.localeCompare(b.name.common));
+        sorted.forEach(country => {
+          const option = document.createElement("option");
+          option.value = country.name.common;
+          option.textContent = country.name.common;
+          countrySelect.appendChild(option);
+        });
+      })
+      .catch(error => {
+        countrySelect.innerHTML = '<option disabled selected>تعذر تحميل الدول</option>';
+      });
+  </script>
+</body>
+</html>

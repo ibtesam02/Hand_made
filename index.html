@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handmade Crafts - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- <link rel="stylesheet" href="css/dark-mode.css" id="darkModeStyle" disabled> -->
+    <style>
+    /* Reset */
+* {
+  margin: 0; 
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body { 
+  font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    /* color: var(--dark-color);
+    background-color: var(--light-color); */
+    overflow-x: hidden;
+}
+
+/* Header Section */
+.hero-section {
+  background-image: url(https://creator.qodeinteractive.com/wp-content/uploads/2016/11/page13-aboutme-title-img-1.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 500px;
+  position: relative;
+  color: white;
+
+}
+
+/* .navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background-color: #fff;
+  align-items: center;
+} */
+
+/* .logo {
+  font-size: 28px;
+  font-weight: bold;
+  font-family: 'Brush Script MT', cursive;
+  font-family: 'Poppins', sans-serif;
+
+} */
+
+/* .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+} */
+
+/* .nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: 0.3s;
+} */
+
+/* .nav-links a.active,
+.nav-links a:hover {
+  background-color: white;
+  color: black;
+} */
+
+.hero-text {
+  text-align: center;
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-text .subtitle {
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  letter-spacing: 8px;
+}
+
+/* About Section */
+.about-story {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff;
+}
+
+.about-story h2 {
+  font-size: 32px;
+  letter-spacing: 6px;
+  color: #3a3a3a;
+}
+
+.underline {
+  width: 60px;
+  height: 2px;
+  background-color: #8b6f4e;
+  margin: 15px auto 40px;
+}
+
+/* Content */
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.image-container img {
+  width: 350px;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.text-container {
+  max-width: 600px;
+  /* text-align: left; */
+}
+
+.contact-btn {
+  background-color: #8b6f4e;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background-color: #6a503a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .text-container {
+    text-align: center;
+  }
+}
+/* Dropdown menu */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  border-radius: 5px;
+}
+
+.dropdown-menu li {
+  list-style: none;
+}
+
+.dropdown-menu li a {
+  color: #333;
+  padding: 10px 15px;
+  display: block;
+  text-decoration: none;
+  font-weight: normal;
+  transition: background 0.3s;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+.text-container .intro-text {
+  font-size: 18px;
+  color: #777;
+  margin-bottom: 15px;
+  /* text-align: right; */
+}
+
+.text-container .main-text {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.view-more-btn {
+  display: inline-block;
+  background-color: #b2967d;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 3px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: background 0.3s ease;
+}
+
+.view-more-btn:hover {
+  background-color: #8b6f4e;
+}
+.features-section {
+  background-image: url(https://creator.qodeinteractive.com/wp-content/uploads/2016/11/page13-aboutme-parallax-1.jpg);
+  background-size: cover;
+  background-position: center;
+  padding: 80px 20px;
+}
+
+.features-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-box {
+  background-color: white;
+  padding: 40px 30px;
+  border-radius: 8px;
+  width: 260px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.feature-box .icon {
+  font-size: 30px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.feature-box h3 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.feature-box p {
+  font-size: 15px;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .features-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* Portfolio Section */
+.portfolio-section {
+  padding: 80px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.portfolio-header h2 {
+  font-size: 32px;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.portfolio-header p {
+  color: #888;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.portfolio-item {
+  width: 300px;
+  text-align: left;
+}
+/* Portfolio Item */
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.4s ease;
+}
+
+/* Image dim effect on hover */
+.portfolio-item:hover img {
+  opacity: 0.3;
+  
+}
+
+
+.portfolio-item img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.portfolio-item .category {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.portfolio-item h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.portfolio-item p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}/* === Footer Styles Matching the Image === */
+.creator-footer {
+  background: url('https://images.unsplash.com/photo-1602526210952-8f73a1c38929?auto=format&fit=crop&w=1600&q=80') no-repeat center center;
+  background-size: cover;
+  padding: 80px 20px;
+  color: #fff;
+  position: relative;
+  font-family: 'Georgia', serif;
+}
+
+.creator-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65); /* Dark overlay */
+  z-index: 0;
+}
+
+.footer-wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  z-index: 1;
+  position: relative;
+  gap: 40px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-column h4 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  font-size: 32px;
+  font-family: 'Georgia', serif;
+  color: white;
+  margin: 0;
+}
+
+.footer-line {
+  width: 80px;
+  height: 2px;
+  background: #b2967d;
+  margin: 12px auto;
+}
+
+.center {
+  text-align: center;
+}
+
+.footer-description {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-social i {
+  font-size: 14px;
+  margin: 0 8px;
+  color: white;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.footer-social i:hover {
+  color: #b2967d;
+}
+
+.footer-contact p {
+  font-size: 14px;
+  margin: 4px 0;
+  color: #ddd;
+}
+
+.latest-posts {
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+}
+
+.latest-posts li {
+  margin-bottom: 16px;
+}
+
+.latest-posts span {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-column {
+    margin-bottom: 30px;
+  }
+}
+
+.fa-lightbulb {
+    margin-bottom: 25px;
+    --fa: "\f0eb";
+    font-size: 35px;
+}
+.fa-bookmark {
+    margin-bottom: 30px;
+    font-size: 30px;
+    --fa: "\f02e";
+}
+.fa-camera {
+    margin-bottom: 30px;
+    font-size: 30px;
+    --fa: "\f030";
+}
+.fa-location-dot {
+    --fa: "\f3c5";
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+  </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-hands"></i>Handsy</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-item active">Home</a></li>
+                <li><a href="about.html" class="nav-item active">about</a></li>
+                <li><a href="./‏‏project_m/contact.html" class="nav-item active">Contact Us</a></li>
+
+                <li><a href="shop.html" class="nav-item">Shop</a></li>
+                <li><a href="cart.html" class="nav-item">Cart</a></li>
+                <li>
+                    <select class="currency-selector" id="currencySelector">
+                        <option value="usd">USD ($)</option>
+                        <option value="egp">EGP (£)</option>
+                    </select>
+                </li>
+                <!-- <li class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </li> -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                 <i class="fas fa-moon"></i>
+                    </button>
+
+                
+                
+
+                <li class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </li>
+                <li><a href="login.html" class="nav-item active">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <div class="slider-container">
+        <div class="slider">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <img src="./images/home1-parallax.jpg" alt="Handmade Pottery" class="slide-img">
+                <div class="caption">
+                    <h2>Exquisite Pottery</h2>
+                    <p>Each piece shaped with care and fired to perfection</p>
+                    <a href="shop.html?category=pottery" class="shop-now-btn">Shop Pottery</a>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <img src="images/home-1-parallax-1.jpg" alt="Handmade Textile" class="slide-img">
+                <div class="caption">
+                    <h2>Artisan Textiles</h2>
+                    <p>Woven with tradition and dyed with natural colors</p>
+                    <a href="shop.html?category=textiles" class="shop-now-btn">Shop Textiles</a>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <img src="images/home1-parallax-3.jpg" alt="Handmade Woodwork" class="slide-img">
+                <div class="caption">
+                    <h2>Wooden Masterpieces</h2>
+                    <p>Carved from sustainable sources with timeless techniques</p>
+                    <a href="shop.html?category=woodwork" class="shop-now-btn">Shop Woodwork</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide Controls -->
+        <button class="slider-control prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-control next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        
+        <!-- Slide Indicators -->
+        <div class="slide-indicators">
+            <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button class="indicator" data-slide="1" aria-label="Go to slide 2"></button>
+            <button class="indicator" data-slide="2" aria-label="Go to slide 3"></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Featured Products -->
+        <section class="featured-section container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="featured-grid" id="featuredProducts">
+                <!-- Products loaded via JavaScript -->
+            </div>
+            <div class="view-all-container">
+                <a href="shop.html" class="view-all-btn">View All Products</a>
+            </div>
+        </section>
+
+
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="reviews-container">
+                <div class="reviews-slider" id="reviewsSlider">
+                    <!-- Review cards loaded via JavaScript -->
+                </div>
+                <div class="reviews-controls">
+                    <button class="reviews-prev" aria-label="Previous review"><i class="fas fa-chevron-left"></i></button>
+                    <button class="reviews-next" aria-label="Next review"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+                <!-- counter start -->
+       <div class="counter" id="counterSection">
+        <div class="container">
+            <div class="images">
+                <div class="counter-box">
+                    <img src="./images/home-1-icon-1.png" alt="" class="img1">
+                      <h3 class="counter-number" data-target="392">0</h3>
+                      <p>Elated Design</p>         
+                </div>
+                <div class="counter-box">
+                    <img src="./images/home-1-icon-2.png" alt="" class="img2">
+                    <h3 class="counter-number" data-target="874">0</h3>
+                      <p>Awesome Jobs</p>  
+                </div>
+                <div class="counter-box">
+                     <img src="./images/home-1-icon-3.png" alt="" class="img3">
+                     <h3 class="counter-number" data-target="589">0</h3>
+                      <p>Cups Of Coffee</p>  
+                </div>
+                <div class="counter-box">
+                    <img src="./images/home-1-icon-4.png" alt="" class="img4">
+                    <h3 class="counter-number" data-target="946">0</h3>
+                      <p>Working Hours</p>  
+                </div>
+            </div>
+        </div>
+       </div>
+       
+      <!-- counter end -->
+
+      <!-- tool section start -->
+       <div class="tools">
+    <div class="container">
+        <div class="text-content">
+            <h3>OUR TOOLS</h3>
+            <p>At Handsy, we believe that the soul of every handmade piece lies in the tools that shape it.
+                From traditional pottery wheels and hand-carving knives to natural dyeing techniques and weaving looms —
+                our artisans use time-honored tools passed down through generations. These tools carry the spirit of craftsmanship,
+                allowing us to create products that are not only beautiful, but also filled with history, care, and authenticity.
+            </p>
+             <a href="./about.html" class="view-more-btn">View More</a>
+
+        </div>
+         <img src="./images/home-1-image2.jpg" alt="Tools Image">
+    </div>
+    
+</div>
+
+      <!-- tool section end -->
+
+        <!-- Newsletter -->
+        <section class="newsletter-section">
+            <div class="newsletter-container">
+                <h3>Join Our Newsletter</h3>
+                <p>Subscribe to receive updates on new arrivals, special offers, and artisan stories.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+<section class="comments-section">
+    <h3>Customer Reviews</h3>
+    <div id="productComments"></div>
+    
+    <form id="commentForm" class="comment-form">
+        <h4>Write a Review</h4>
+        <div class="form-group">
+            <label for="commentName">Name*</label>
+            <input type="text" id="commentName" required>
+        </div>
+        <div class="form-group">
+            <label for="commentEmail">Email (optional)</label>
+            <input type="email" id="commentEmail">
+        </div>
+        <div class="form-group">
+            <label>Rating*</label>
+            <div class="rating-stars">
+                <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="commentText">Your Review*</label>
+            <textarea id="commentText" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+</section>
+    <!-- Footer -->
+    <!-- <footer> -->
+        <!-- <div class="footer-container">
+            
+            <div class="footer-logo">
+                <a href="index.html" class="logo"><i class="fas fa-hands"></i>Handsy</a>
+                <p>Handcrafted with love and tradition</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=pottery">Pottery</a></li>
+                        <li><a href="shop.html?category=textiles">Textiles</a></li>
+                        <li><a href="shop.html?category=woodwork">Woodwork</a></li>
+                        <li><a href="shop.html?category=jewelry">Jewelry</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Artisans</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div> -->
+        <!-- Custom Footer EXACTLY like the image -->
+<footer class="creator-footer">
+  <div class="footer-wrapper">
+
+    <!-- Twitter Feed -->
+    <div class="footer-column">
+      <h4>TWITTER FEED</h4>
+      <p>Couldn't connect with Twitter</p>
+    </div>
+
+    <!-- Center Column -->
+    <div class="footer-column center">
+      <h2 class="footer-logo">Handsy</h2>
+      <div class="footer-line"></div>
+      <p class="footer-description">
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque natus error sit voluptatem accusantium.
+      </p>
+      <div class="footer-social">
+        <i class="fab fa-vimeo-v"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-pinterest-p"></i>
+        <i class="fab fa-facebook-f"></i>
+      </div>
+      <div class="footer-contact">
+        <p>+5148592568</p>
+        <p>creator@example.com</p>
+        <p>Eighth Avenue 487, New York</p>
+      </div>
+    </div>
+
+    <!-- Latest Posts -->
+    <div class="footer-column">
+      <h4>LATEST POSTS</h4>
+      <ul class="latest-posts">
+        <li>
+          <strong>Minimalist Home Designs</strong><br>
+          <span>16 Nov, 2016</span>
+        </li>
+        <li>
+          <strong>Pieces of Art for You</strong><br>
+          <span>15 Sep, 2016</span>
+        </li>
+        <li>
+          <strong>Your Home Decor Style</strong><br>
+          <span>15 Sep, 2016</span>
+        </li>
+        <li>
+          <strong>Organize Perfect Home</strong><br>
+          <span>31 Aug, 2016</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+        <!-- <div class="footer-bottom">
+            <p> Handsy Handmade Crafts. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div> -->
+    <!-- </footer> -->
+
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .background.visible {
+      opacity: 1;
+      z-index: -1;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      background-color: rgba(245, 245, 255, 0.4);
+      padding: 60px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 90%;
+      animation: slideUp 1.5s ease;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-size: 34px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 18px;
+      margin: 15px 0;
+      font-size: 18px;
+      border: 1px solid #888;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+    }
+
+    button {
+      width: 35%;
+      padding: 14px;
+      font-size: 18px;
+      margin-top: 15px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+
+    .actions a {
+      text-decoration: none;
+      color: #007BFF;
+      transition: color 0.3s;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(80px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px 20px;
+      }
+      h2 {
+        font-size: 26px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background" id="bg1"></div>
+  <div class="background" id="bg2"></div>
+  <div class="overlay"></div>
+
+  <form onsubmit="submitLogin(event)">
+    <div class="container">
+      <h2>login</h2>
+      
+      <input type="text" placeholder="User Name" id="username" required>
+      <input type="password" placeholder="Password" id="password" required>
+      
+      <button type="submit">login</button>
+      
+      <div class="actions">
+        <a href="#">Forgot Password</a>
+        <a href="./signUp/sign up.html">Create a new account</a>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('username').focus();
+
+    const backgrounds = [
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color13.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/11/color18.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color12.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/11/color22.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color16.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color5.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color3.jpg',
+      'https://creator.qodeinteractive.com/wp-content/uploads/2016/08/color8.jpg'
+    ];
+
+    let index = 0;
+    const bg1 = document.getElementById("bg1");
+    const bg2 = document.getElementById("bg2");
+
+    function changeBackground() {
+      const nextIndex = (index + 1) % backgrounds.length;
+      const current = document.querySelector('.background.visible');
+      const next = current === bg1 ? bg2 : bg1;
+
+      next.style.backgroundImage = `url('${backgrounds[nextIndex]}')`;
+      next.classList.add("visible");
+      current.classList.remove("visible");
+
+      index = nextIndex;
+    }
+
+    bg1.style.backgroundImage = `url('${backgrounds[index]}')`;
+    bg1.classList.add("visible");
+    setInterval(changeBackground, 5000);
+
+    function submitLogin(e) {
+      e.preventDefault(); // منع إرسال النموذج تلقائيًا
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!username || !password) {
+        alert("Please enter your username and password");
+      } else {
+        alert(`Login successful!\nUsername: ${username}`);
+        // إعادة التوجيه للصفحة الرئيسية بعد الدخول الناجح
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>
+
